@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="تطبيق حَسْم — مساعد يومي عربي لاتخاذ القرارات، المقارنة بين خيارين، كسر الخمول، مع منبّه ذكي وتحديات يومية. يعمل بدون إنترنت." />
+  <meta name="theme-color" content="#0891b2" id="meta-theme-color" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="حَسْم" />
+  <title>حَسْم — مساعد القرارات اليومية وكسر الخمول</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="hasm-palette-teal min-h-screen bg-[var(--background)] text-[var(--foreground)] antialiased">
+
+<div class="mx-auto max-w-5xl min-h-screen flex flex-col lg:flex-row items-center justify-center gap-8 sm:py-6 sm:px-6">
+
+    <!-- Desktop Side Presentation Panel (hidden on narrow mobile screens) -->
+    <aside class="hidden lg:flex flex-col justify-between w-80 shrink-0 self-stretch py-6 px-2">
+      <div class="space-y-6">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl hero-vibrant text-white flex items-center justify-center shadow-md">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-2xl font-bold tracking-tight leading-tight">حَسْم</h1>
+            <p class="text-xs text-[var(--muted-foreground)]">تطبيق ويب تثبيتي (PWA) · ألوان زاهية</p>
+          </div>
+        </div>
+
+        <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">
+          مساعد يومي هادئ يساعدك على إنهاء التردد، المقارنة بين خيارين، كسر حاجز الخمول بخطوات مصغّرة، ومراجعة قراراتك لاحقاً.
+        </p>
+
+        <!-- Quick Screen Switcher -->
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--muted-foreground)] px-1">شاشات النموذج الأولي</div>
+          <nav class="space-y-1.5" id="desktop-nav">
+            <button data-nav="home" class="desk-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent flex items-center gap-3 transition active:scale-[0.98]">
+              <span class="desk-icon w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] text-[var(--foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold leading-tight">الرئيسية</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">طاقتك اليوم وخطوة البداية</span>
+              </span>
+            </button>
+
+            <button data-nav="decide" class="desk-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent flex items-center gap-3 transition active:scale-[0.98]">
+              <span class="desk-icon w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] text-[var(--foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold leading-tight">القرار</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">مقارنة خيارين، قرعة، وحدس</span>
+              </span>
+            </button>
+
+            <button data-nav="alarm" class="desk-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent flex items-center gap-3 transition active:scale-[0.98]">
+              <span class="desk-icon w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] text-[var(--foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold leading-tight">المنبه</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">عنوان مخصّص ونغمات مسموعة</span>
+              </span>
+            </button>
+
+            <button data-nav="spark" class="desk-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent flex items-center gap-3 transition active:scale-[0.98]">
+              <span class="desk-icon w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] text-[var(--foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold leading-tight">النشاط</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">تجاوز الخمول ومؤقت الدقيقتين</span>
+              </span>
+            </button>
+
+            <button data-nav="log" class="desk-nav-btn w-full text-right px-3.5 py-2.5 rounded-xl border border-transparent flex items-center gap-3 transition active:scale-[0.98]">
+              <span class="desk-icon w-8 h-8 rounded-lg flex items-center justify-center bg-[var(--secondary)] text-[var(--foreground)]">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+              </span>
+              <span class="min-w-0">
+                <span class="block text-sm font-semibold leading-tight">السجل</span>
+                <span class="block text-xs text-[var(--muted-foreground)]">قراراتك وإنجازاتك وتقييمها</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 space-y-2.5">
+          <div class="text-xs font-semibold text-[var(--foreground)]">جرّب التفاعل داخل الهاتف</div>
+          <ul class="space-y-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <li>• أكمل <strong>تحدي اليوم</strong> أو بدّله بتحدٍ جديد واجمع النقاط.</li>
+            <li>• أنشئ منبهاً بعنوان مخصّص، جرّب النغمات، واضغط «تجربة الرنين».</li>
+            <li>• قارن بين خيارين أو أدر العجلة أو فكّك مهمة ثقيلة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+        <span>البيانات تُحفظ محلياً</span>
+        <button id="reset-demo-btn" class="text-[var(--link)] hover:underline font-medium cursor-pointer">
+          إعادة ضبط المثال
+        </button>
+      </div>
+    </aside>
+
+    <!-- Mobile App Device Container -->
+    <main class="w-full sm:w-[404px] min-h-screen sm:min-h-0 sm:h-[780px] sm:rounded-[42px] bg-[var(--card)] sm:border-[8px] sm:border-[var(--border)] phone-frame relative flex flex-col overflow-hidden">
+
+      <!-- Toast Notification inside phone -->
+      <div id="toast" class="hidden absolute top-14 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg whitespace-nowrap toast-anim">
+        تم الحفظ
+      </div>
+
+      <!-- Status Bar + Dynamic Island (Desktop/Tablet preview chrome) -->
+      <header class="hidden sm:flex shrink-0 bg-[var(--card)] pt-2.5 pb-1.5 px-6 items-center justify-between select-none relative">
+        <span id="status-clock" class="text-xs font-semibold tabular-nums">12:00</span>
+        <div class="hidden sm:block absolute left-1/2 -translate-x-1/2 top-2 w-24 h-5 rounded-full bg-[var(--foreground)] opacity-90"></div>
+        <div class="flex items-center gap-1.5 text-[var(--foreground)]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="14" width="3" height="6" rx="1"/><rect x="7" y="10" width="3" height="10" rx="1"/><rect x="12" y="6" width="3" height="14" rx="1"/><rect x="17" y="3" width="3" height="17" rx="1" opacity="0.35"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+          <div class="w-5 h-2.5 rounded-[3px] border border-current p-[1.5px] flex items-center"><div class="w-4/5 h-full rounded-[1px] bg-current"></div></div>
+        </div>
+      </header>
+
+      <!-- Scrollable App Viewport -->
+      <div id="app-viewport" class="app-viewport-pad flex-1 overflow-y-auto phone-scroll px-5 pb-6 pt-2">
+
+        <!-- ==================== SCREEN 1: HOME ==================== -->
+        <section id="screen-home" class="screen-enter space-y-5">
+          <!-- Top Greeting Row -->
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p id="greeting-text" class="text-xs text-[var(--muted-foreground)] font-medium">صباح الخير</p>
+              <h2 class="text-xl font-bold tracking-tight mt-0.5">كيف حالك اليوم؟</h2>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button id="home-streak-pill" class="px-3 py-1.5 rounded-full tint-coral flex items-center gap-1.5 text-xs font-bold cursor-pointer active:scale-95 transition" title="عرض السجل">
+                <span class="text-v-coral">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 4.2-2.2 6.4-2.2 9.4 0 1.4 1 2.6 2.2 2.6s2.2-1.2 2.2-2.6c0-.8-.2-1.6-.6-2.4 2.4 1.3 4.4 4.1 4.4 7.2A6 6 0 0 1 6 16.2c0-3.3 2.1-6.5 4.5-9 .5-.6 1-1.3 1.5-5.2z"/></svg>
+                </span>
+                <span id="home-streak-num" class="tabular-nums text-v-coral">4</span>
+                <span class="text-[var(--foreground)] font-semibold">أيام</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Install PWA Banner (shown automatically on supported browsers) -->
+          <div id="install-banner" class="hidden rounded-2xl tint-primary border border-[var(--border)] p-3 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img src="./icons/icon-192.png" alt="حَسْم" class="w-9 h-9 rounded-xl shrink-0" />
+              <div class="min-w-0">
+                <div class="text-xs font-bold leading-tight">ثبّت «حَسْم» على هاتفك</div>
+                <div id="install-hint" class="text-xs text-[var(--muted-foreground)] leading-tight mt-0.5">يشتغل فوراً بدون إنترنت</div>
+              </div>
+            </div>
+            <button id="install-btn" type="button" class="px-3 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shrink-0 cursor-pointer active:scale-95 transition">تثبيت</button>
+          </div>
+
+          <!-- Compact Mobile Palette & Dark Mode Picker -->
+          <div class="flex items-center justify-between px-3 py-2 rounded-2xl bg-[var(--background)] border border-[var(--border)]">
+            <button id="theme-toggle-btn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer active:scale-95 transition" title="تبديل الوضع الفاتح/الداكن">
+              <span id="theme-toggle-icon" class="inline-flex items-center"></span>
+              <span id="theme-toggle-label">الوضع الداكن</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" data-palette="teal" class="palette-dot" style="background: linear-gradient(135deg, #06b6d4, #14b8a6);" title="فيروزي مشرق" aria-label="فيروزي مشرق"></button>
+              <button type="button" data-palette="coral" class="palette-dot" style="background: linear-gradient(135deg, #f97316, #f43f5e);" title="مرجاني دافئ" aria-label="مرجاني دافئ"></button>
+              <button type="button" data-palette="sky" class="palette-dot" style="background: linear-gradient(135deg, #2563eb, #06b6d4);" title="أزرق سماوي" aria-label="أزرق سماوي"></button>
+              <button type="button" data-palette="emerald" class="palette-dot" style="background: linear-gradient(135deg, #059669, #34d399);" title="زمردي حيوي" aria-label="زمردي حيوي"></button>
+            </div>
+          </div>
+
+          <!-- Energy Check-In -->
+          <div class="space-y-2">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">اختر مستوى طاقتك ليتكيّف الاقتراح:</div>
+            <div class="grid grid-cols-3 gap-2" id="energy-selector">
+              <button data-energy="high" class="energy-btn py-2.5 px-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold flex flex-col items-center gap-1 cursor-pointer transition active:scale-[0.97]">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center tint-coral text-v-coral">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                </span>
+                طاقة عالية
+              </button>
+              <button data-energy="mid" class="energy-btn py-2.5 px-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold flex flex-col items-center gap-1 cursor-pointer transition active:scale-[0.97]">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center tint-sky text-v-sky">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                </span>
+                متوسط
+              </button>
+              <button data-energy="low" class="energy-btn py-2.5 px-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold flex flex-col items-center gap-1 cursor-pointer transition active:scale-[0.97]">
+                <span class="w-7 h-7 rounded-full flex items-center justify-center tint-rose text-v-rose">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg>
+                </span>
+                خامل
+              </button>
+            </div>
+          </div>
+
+          <!-- Adaptive Hero Action Card -->
+          <div class="rounded-3xl hero-vibrant text-white p-5 space-y-4 relative overflow-hidden">
+            <div class="pointer-events-none absolute -top-10 -left-10 w-32 h-32 rounded-full bg-white/15"></div>
+            <div class="pointer-events-none absolute -bottom-12 -right-8 w-28 h-28 rounded-full bg-white/10"></div>
+            <div class="flex items-center justify-between relative">
+              <span id="hero-badge" class="text-xs font-semibold opacity-95">اقتراح مناسب لطاقتك</span>
+              <span id="hero-duration" class="text-xs font-bold tabular-nums px-2.5 py-0.5 rounded-full bg-white text-[var(--primary)]">2 د</span>
+            </div>
+            <div class="space-y-1.5 relative">
+              <h3 id="hero-title" class="text-lg font-bold leading-snug">خذ خطوة واحدة صغيرة الآن</h3>
+              <p id="hero-desc" class="text-xs leading-relaxed opacity-95">قف، اشرب كوب ماء، واختر مهمة واحدة مؤجلة لتبدأ بها دقيقتين فقط بدون أي ضغط.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-1 relative">
+              <button id="hero-start-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-white text-[var(--primary)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.97] transition shadow-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                نفّذ الآن
+              </button>
+              <button id="hero-shuffle-btn" class="py-2.5 px-3.5 rounded-xl border text-xs font-semibold text-white cursor-pointer active:scale-[0.97] transition" style="border-color: rgba(255,255,255,0.42); background: rgba(255,255,255,0.14);" title="اقتراح آخر">
+                بدّل
+              </button>
+            </div>
+          </div>
+
+          <!-- Daily Challenge Card -->
+          <div id="daily-challenge-card" class="rounded-2xl challenge-vibrant border border-[var(--border)] p-4 space-y-2.5 relative overflow-hidden transition">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-white text-xs font-bold" style="background: linear-gradient(135deg, #f59e0b, #f97316);">تحدي اليوم</span>
+                <span id="dc-tag" class="text-xs text-[var(--muted-foreground)] font-medium">حسم سريع</span>
+              </div>
+              <span id="dc-points" class="text-xs font-bold text-[var(--success)] tabular-nums">+15 نقطة</span>
+            </div>
+            <div class="space-y-1">
+              <h3 id="dc-title" class="text-sm font-bold leading-snug">قرّر وجبة اليوم خلال 10 ثوانٍ فقط</h3>
+              <p id="dc-desc" class="text-xs text-[var(--muted-foreground)] leading-relaxed">درّب عضلة الحسم: لا تقلّب الخيارات كثيراً في القرارات البسيطة.</p>
+            </div>
+            <div class="flex items-center gap-2 pt-0.5">
+              <button id="dc-done-btn" class="flex-1 py-2 px-3 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer active:scale-[0.97] transition">أنجزت التحدي!</button>
+              <button id="dc-swap-btn" class="py-2 px-3 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer active:scale-[0.97] transition">تحدٍ آخر</button>
+            </div>
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]">
+              <span>رصيدك الحالي</span>
+              <span id="dc-total-pts" class="font-bold text-[var(--foreground)] tabular-nums">60 نقطة</span>
+            </div>
+          </div>
+
+          <!-- 5-Second Rule Emergency Button -->
+          <button id="open-five-sec-btn" class="w-full p-3.5 rounded-2xl five-sec-vibrant text-white flex items-center justify-between gap-3 text-right cursor-pointer active:scale-[0.98] transition shadow-sm">
+            <span class="flex items-center gap-3 min-w-0">
+              <span class="w-10 h-10 rounded-xl bg-white/25 text-white flex items-center justify-center font-bold text-lg shrink-0 tabular-nums">5</span>
+              <span class="min-w-0">
+                <span class="block text-sm font-bold">قاعدة 5 ثواني للخمول</span>
+                <span class="block text-xs opacity-95">عدّ تنازلي سريع يكسر التردّد فوراً</span>
+              </span>
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white text-v-coral text-xs font-bold shrink-0">انطلق</span>
+          </button>
+
+          <!-- Quick Tools -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold">أدوات سريعة</h3>
+            <div class="space-y-2.5">
+              <button data-goto="decide" data-decide-mode="compare" class="quick-action w-full p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] flex items-center gap-3.5 text-right cursor-pointer transition active:scale-[0.98] hover:border-[var(--primary)]">
+                <span class="w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-sm" style="background: linear-gradient(135deg, #2563eb, #38bdf8);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+                </span>
+                <span class="flex-1 min-w-0">
+                  <span class="block text-sm font-bold">حسم بين خيارين</span>
+                  <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">قارن بوضوح واعرف الأنسب بدون حيرة</span>
+                </span>
+                <svg class="text-[var(--muted-foreground)] shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+              </button>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button data-goto="decide" data-decide-mode="wheel" class="quick-action p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-right space-y-2.5 cursor-pointer transition active:scale-[0.98] hover:border-[var(--primary)]">
+                  <span class="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #f43f5e, #fb7185);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.36 6.36"/><path d="M12 12 5.64 18.36"/></svg>
+                  </span>
+                  <span class="block">
+                    <span class="block text-sm font-bold">قرعة فورية</span>
+                    <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">للأكل والطلعات</span>
+                  </span>
+                </button>
+
+                <button data-goto="decide" data-decide-mode="coin" class="quick-action p-3.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-right space-y-2.5 cursor-pointer transition active:scale-[0.98] hover:border-[var(--primary)]">
+                  <span class="w-10 h-10 rounded-xl text-white flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #10b981, #34d399);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-5 2-5 4a2.5 2.5 0 0 0 5 0"/></svg>
+                  </span>
+                  <span class="block">
+                    <span class="block text-sm font-bold">اختبار الحدس</span>
+                    <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">عملة + شعورك</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nightly Review: Tomorrow's Single Priority -->
+          <div class="rounded-2xl tint-sky border border-[var(--border)] p-4 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold">مراجعة قبل النوم</h3>
+              <span class="text-xs font-semibold text-v-sky">أولوية بكرا الواحدة</span>
+            </div>
+            <input id="tomorrow-priority-input" type="text" placeholder="اكتب أهم قرار أو خطوة لغداً فقط..." maxlength="48"
+              class="w-full px-3 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold focus:outline-none focus:border-[var(--primary)]" />
+            <div class="flex items-center gap-2">
+              <button id="save-tomorrow-btn" type="button" class="flex-1 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold cursor-pointer active:scale-[0.98] transition">حفظ لبكرا</button>
+              <button id="tomorrow-to-alarm-btn" type="button" class="py-2 px-3 rounded-xl text-white text-xs font-bold cursor-pointer active:scale-[0.98] transition" style="background: linear-gradient(135deg, #f97316, #fb923c);">حطّها منبّه صباحي</button>
+            </div>
+            <div id="tomorrow-saved-label" class="hidden text-xs font-semibold text-[var(--success)]"></div>
+          </div>
+
+          <!-- Daily Momentum Summary -->
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-bold">زخم اليوم</h3>
+              <button data-goto="log" class="quick-action text-xs font-bold text-[var(--link)] cursor-pointer">عرض السجل</button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="py-2.5 rounded-xl tint-sky">
+                <div id="stat-decisions-today" class="text-lg font-bold tabular-nums text-v-sky">2</div>
+                <div class="text-xs text-[var(--muted-foreground)] font-medium">قرارات</div>
+              </div>
+              <div class="py-2.5 rounded-xl tint-success">
+                <div id="stat-wins-today" class="text-lg font-bold tabular-nums text-[var(--success)]">1</div>
+                <div class="text-xs text-[var(--muted-foreground)] font-medium">كسر خمول</div>
+              </div>
+              <div class="py-2.5 rounded-xl tint-coral">
+                <div id="stat-total-logged" class="text-lg font-bold tabular-nums text-v-coral">4</div>
+                <div class="text-xs text-[var(--muted-foreground)] font-medium">الإجمالي</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 2: DECIDE ==================== -->
+        <section id="screen-decide" class="hidden space-y-4">
+          <div class="pt-1">
+            <h2 class="text-xl font-bold tracking-tight">حَسْم القرار</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">اختر الأداة المناسبة لحجم قرارك الآن</p>
+          </div>
+
+          <!-- Segmented Mode Switch -->
+          <div class="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[var(--secondary)]">
+            <button data-dmode="compare" class="dmode-tab py-2 rounded-xl text-xs font-bold cursor-pointer transition">مقارنة</button>
+            <button data-dmode="wheel" class="dmode-tab py-2 rounded-xl text-xs font-bold cursor-pointer transition">قرعة</button>
+            <button data-dmode="coin" class="dmode-tab py-2 rounded-xl text-xs font-bold cursor-pointer transition">حدس وعملة</button>
+          </div>
+
+          <!-- SUBVIEW 2A: Compare A vs B -->
+          <div id="decide-compare" class="space-y-4">
+            <!-- Quick Presets -->
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+                <span class="text-xs text-[var(--muted-foreground)] shrink-0">أمثلة:</span>
+                <button data-preset="work" class="compare-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer active:scale-95 transition">شغل / راحة</button>
+                <button data-preset="food" class="compare-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer active:scale-95 transition">طبخ / طلب</button>
+                <button data-preset="buy" class="compare-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer active:scale-95 transition">شراء / توفير</button>
+                <button data-preset="out" class="compare-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer active:scale-95 transition">طلعة / بيت</button>
+                <button id="save-template-btn" type="button" class="px-3 py-1 rounded-full border border-dashed border-[var(--primary)] text-[var(--primary)] text-xs font-bold shrink-0 cursor-pointer active:scale-95 transition">+ حفظ قالب</button>
+              </div>
+              <div id="custom-templates-row" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- Inputs A & B -->
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="space-y-1">
+                <label for="opt-a-input" class="text-xs font-semibold text-[var(--primary)] block">الخيار الأول (أ)</label>
+                <input id="opt-a-input" type="text" value="أنجز المهمة الآن" maxlength="40"
+                  class="w-full px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+              <div class="space-y-1">
+                <label for="opt-b-input" class="text-xs font-semibold text-[var(--muted-foreground)] block">الخيار الثاني (ب)</label>
+                <input id="opt-b-input" type="text" value="أرتاح وأؤجلها" maxlength="40"
+                  class="w-full px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold focus:outline-none focus:border-[var(--primary)]" />
+              </div>
+            </div>
+
+            <!-- Scoring Criteria Sliders -->
+            <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-4" id="criteria-container">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Live Result Card -->
+            <div id="compare-result-card" class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--muted-foreground)]">التوصية الحالية</span>
+                <span id="compare-winner-badge" class="px-2.5 py-0.5 rounded-full tint-primary text-[var(--primary)] text-xs font-bold">خيار (أ) يتقدّم</span>
+              </div>
+              <div id="compare-winner-name" class="text-base font-bold leading-snug">أنجز المهمة الآن</div>
+
+              <!-- Split Score Bar -->
+              <div class="space-y-1.5">
+                <div class="h-2.5 w-full rounded-full overflow-hidden bg-[var(--secondary)] flex">
+                  <div id="compare-bar-a" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 65%"></div>
+                </div>
+                <div class="flex justify-between text-xs tabular-nums font-semibold">
+                  <span id="compare-pct-a" class="text-[var(--primary)]">أ: 65%</span>
+                  <span id="compare-pct-b" class="text-[var(--muted-foreground)]">ب: 35%</span>
+                </div>
+              </div>
+
+              <p id="compare-reason" class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+                يتفوق في الفائدة المستقبلية وقلة الندم لاحقاً.
+              </p>
+
+              <div class="flex items-center gap-2">
+                <button id="save-compare-btn" class="flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer active:scale-[0.98] transition">
+                  اعتمد القرار
+                </button>
+                <button id="share-compare-btn" type="button" class="py-2.5 px-3.5 rounded-xl bg-[var(--secondary)] text-[var(--foreground)] text-xs font-bold cursor-pointer active:scale-[0.98] transition">
+                  مشاركة
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW 2B: Spinning Wheel -->
+          <div id="decide-wheel" class="hidden space-y-4">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-xs text-[var(--muted-foreground)] shrink-0">قوائم:</span>
+              <button data-wpreset="food" class="wheel-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">وش آكل؟</button>
+              <button data-wpreset="free" class="wheel-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">وقت فراغ</button>
+              <button data-wpreset="focus" class="wheel-preset px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">بداية سريعة</button>
+            </div>
+
+            <!-- SVG Wheel -->
+            <div class="relative flex flex-col items-center py-2">
+              <!-- Pointer Arrow -->
+              <div class="z-10 -mb-3 text-[var(--foreground)] drop-shadow-sm">
+                <svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor">
+                  <path d="M13 21L2 3h22L13 21z"/>
+                </svg>
+              </div>
+              <div class="relative w-[248px] h-[248px] flex items-center justify-center">
+                <svg id="wheel-svg" width="240" height="240" viewBox="0 0 240 240" class="drop-shadow-md">
+                  <g id="wheel-rotor"></g>
+                  <circle cx="120" cy="120" r="19" fill="var(--card)" stroke="var(--border)" stroke-width="3"/>
+                  <circle cx="120" cy="120" r="6" fill="var(--primary)"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Spin Action & Result -->
+            <div id="wheel-result-box" class="hidden rounded-2xl tint-success border border-[var(--border)] p-3.5 text-center space-y-2 pop-in">
+              <div class="text-xs text-[var(--muted-foreground)]">النتيجة هي:</div>
+              <div id="wheel-winner-text" class="text-lg font-bold text-[var(--foreground)]">—</div>
+              <div class="flex gap-2 justify-center pt-1">
+                <button id="wheel-save-btn" class="px-4 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer active:scale-95 transition">اعتمدها</button>
+                <button id="wheel-respin-btn" class="px-4 py-1.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold cursor-pointer active:scale-95 transition">أعد التدوير</button>
+              </div>
+            </div>
+
+            <button id="spin-btn" class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer active:scale-[0.98] transition">
+              أدر العجلة
+            </button>
+
+            <!-- Edit Wheel Options -->
+            <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-3">
+              <div class="text-xs font-semibold text-[var(--muted-foreground)]">خيارات العجلة (<span id="wheel-count" class="tabular-nums">5</span>)</div>
+              <div class="flex gap-2">
+                <input id="wheel-new-opt" type="text" placeholder="أضف خياراً جديداً..." maxlength="20"
+                  class="flex-1 px-3 py-2 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs focus:outline-none focus:border-[var(--primary)]" />
+                <button id="wheel-add-btn" class="px-3.5 py-2 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer active:scale-95 transition">إضافة</button>
+              </div>
+              <div id="wheel-chips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+          </div>
+
+          <!-- SUBVIEW 2C: Coin Flip + Gut Check -->
+          <div id="decide-coin" class="hidden space-y-4">
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed bg-[var(--background)] border border-[var(--border)] rounded-2xl p-3.5">
+              حيلة نفسية ذكية: نرمي العملة بين خيارين، والهدف الحقيقي ليس النتيجة نفسها، بل اكتشاف <strong>شعورك اللحظي</strong> أول ما تشوفها!
+            </p>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <input id="coin-opt-a" type="text" value="أطلع أغيّر جو" maxlength="28"
+                class="w-full px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-center focus:outline-none focus:border-[var(--primary)]" />
+              <input id="coin-opt-b" type="text" value="أبقى في البيت" maxlength="28"
+                class="w-full px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold text-center focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+
+            <!-- 3D Coin -->
+            <div class="coin-stage flex flex-col items-center py-4">
+              <div id="coin-body" class="coin-body relative w-32 h-32 rounded-full cursor-pointer">
+                <div class="coin-face absolute inset-0 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] border-4 border-[var(--card)] shadow-md flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-xs opacity-80">وجه أ</span>
+                  <span id="coin-face-a" class="text-xs font-bold mt-1 leading-tight">أطلع أغيّر جو</span>
+                </div>
+                <div class="coin-face coin-back absolute inset-0 rounded-full bg-[var(--secondary)] text-[var(--foreground)] border-4 border-[var(--card)] shadow-md flex flex-col items-center justify-center p-3 text-center">
+                  <span class="text-xs text-[var(--muted-foreground)]">وجه ب</span>
+                  <span id="coin-face-b" class="text-xs font-bold mt-1 leading-tight">أبقى في البيت</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="flip-coin-btn" class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer active:scale-[0.98] transition">
+              ارمِ العملة
+            </button>
+
+            <!-- Gut Check Reveal -->
+            <div id="gut-check-box" class="hidden rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-3 pop-in">
+              <div class="text-center space-y-1">
+                <div class="text-xs text-[var(--muted-foreground)]">وقعت العملة على:</div>
+                <div id="coin-result-label" class="text-base font-bold text-[var(--primary)]">—</div>
+              </div>
+              <div class="text-xs font-semibold text-center pt-1">بصراحة.. أول ما ظهرت النتيجة، وش حسّيت؟</div>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="gut-relief-btn" class="py-2.5 px-3 rounded-xl tint-success text-[var(--foreground)] text-xs font-bold cursor-pointer active:scale-95 transition">
+                  ارتحت للنتيجة
+                </button>
+                <button id="gut-disappoint-btn" class="py-2.5 px-3 rounded-xl tint-warning text-[var(--foreground)] text-xs font-bold cursor-pointer active:scale-95 transition">
+                  تمنيت الخيار الثاني
+                </button>
+              </div>
+              <div id="gut-final-msg" class="hidden rounded-xl bg-[var(--card)] border border-[var(--border)] p-3 text-center space-y-2">
+                <p id="gut-final-text" class="text-xs font-medium leading-relaxed"></p>
+                <button id="gut-save-btn" class="px-4 py-1.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">احفظ قراري الحقيقي</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 3: SPARK (OVERCOME LAZINESS) ==================== -->
+        <section id="screen-spark" class="hidden space-y-4">
+          <div class="pt-1 flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">كسر الخمول</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">لا تطلب من نفسك الإنجاز الكامل، فقط ابدأ!</p>
+            </div>
+            <button id="open-breath-btn" class="px-3 py-1.5 rounded-full bg-[var(--secondary)] text-xs font-semibold shrink-0 cursor-pointer active:scale-95 transition">
+              تهدئة سريعة
+            </button>
+          </div>
+
+          <!-- Task Input & Presets -->
+          <div class="space-y-2">
+            <div class="flex gap-2">
+              <input id="spark-task-input" type="text" placeholder="ما المهمة التي تؤجّلها؟" value="ترتيب الغرفة" maxlength="38"
+                class="flex-1 px-3.5 py-2.5 rounded-2xl bg-[var(--background)] border border-[var(--border)] text-xs font-semibold focus:outline-none focus:border-[var(--primary)]" />
+              <button id="spark-break-btn" class="px-3.5 py-2.5 rounded-2xl bg-[var(--secondary)] text-xs font-bold shrink-0 cursor-pointer active:scale-95 transition">
+                فكّكها
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button data-stask="ترتيب الغرفة" class="spark-chip px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">ترتيب الغرفة</button>
+              <button data-stask="المذاكرة" class="spark-chip px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">المذاكرة</button>
+              <button data-stask="تمرين خفيف" class="spark-chip px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">تمرين خفيف</button>
+              <button data-stask="رد على رسالة" class="spark-chip px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">رد على رسالة</button>
+              <button data-stask="شغل متراكم" class="spark-chip px-3 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">شغل متراكم</button>
+            </div>
+          </div>
+
+          <!-- Micro Steps Checklist -->
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">3 خطوات مصغّرة بدون ضغط</span>
+              <span id="micro-progress-label" class="text-xs text-[var(--muted-foreground)] tabular-nums">0/3</span>
+            </div>
+            <div id="micro-steps-list" class="space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Circular Timer Card -->
+          <div class="rounded-3xl bg-[var(--background)] border border-[var(--border)] p-5 flex flex-col items-center space-y-4 relative overflow-hidden" id="timer-card">
+            <!-- Duration Pills -->
+            <div class="flex items-center gap-1.5">
+              <button data-sec="30" class="dur-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition">30 ث</button>
+              <button data-sec="120" class="dur-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition">2 د</button>
+              <button data-sec="300" class="dur-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition">5 د</button>
+              <button data-sec="600" class="dur-btn px-3 py-1 rounded-full text-xs font-semibold cursor-pointer transition">10 د</button>
+            </div>
+
+            <!-- SVG Ring -->
+            <div class="relative w-44 h-44 flex items-center justify-center">
+              <svg width="176" height="176" viewBox="0 0 176 176" class="-rotate-90">
+                <circle cx="88" cy="88" r="76" fill="none" stroke="var(--secondary)" stroke-width="10"/>
+                <circle id="timer-ring" cx="88" cy="88" r="76" fill="none" stroke="var(--primary)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="477.52" stroke-dashoffset="0"
+                  style="transition: stroke-dashoffset 0.6s linear, stroke 0.3s ease;" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                <div id="timer-display" class="text-3xl font-bold tabular-nums tracking-tight">02:00</div>
+                <div id="timer-status" class="text-xs text-[var(--muted-foreground)] mt-1">جاهز للبداية</div>
+              </div>
+            </div>
+
+            <p id="timer-encouragement" class="text-xs text-center text-[var(--muted-foreground)] min-h-[18px]">
+              البداية الصغيرة هي السر.. اضغط وابدأ بهدوء.
+            </p>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2.5 w-full">
+              <button id="timer-toggle-btn" class="flex-1 py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer active:scale-[0.98] transition">
+                ابدأ المؤقت
+              </button>
+              <button id="timer-done-btn" class="py-3 px-4 rounded-2xl bg-[var(--secondary)] text-xs font-bold cursor-pointer active:scale-[0.98] transition" title="تسجيل إنجاز">
+                أنجزت!
+              </button>
+              <button id="timer-reset-btn" class="p-3 rounded-2xl bg-[var(--secondary)] text-[var(--foreground)] cursor-pointer active:scale-[0.98] transition" title="إعادة ضبط">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Timer controls end -->
+        </section>
+
+        <!-- ==================== SCREEN 5: CUSTOM ALARMS ==================== -->
+        <section id="screen-alarm" class="hidden space-y-4">
+          <div class="pt-1 flex items-start justify-between gap-2">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">المنبه الذكي</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">عنوان مخصّص لكل منبه مع نغمة تختارها وتسمعها</p>
+            </div>
+            <span id="alarms-active-count" class="px-2.5 py-1 rounded-full tint-primary text-[var(--primary)] text-xs font-bold tabular-nums shrink-0">1 مفعّل</span>
+          </div>
+
+          <button id="enable-notif-btn" type="button" class="hidden w-full py-2 px-3 rounded-xl tint-sky text-v-sky text-xs font-bold cursor-pointer active:scale-[0.98] transition">
+            تفعيل إشعارات المنبه على الجهاز
+          </button>
+
+          <button id="add-alarm-btn" class="w-full py-3 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer active:scale-[0.98] transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            إضافة منبه جديد
+          </button>
+
+          <div id="alarms-list" class="space-y-3 pb-1">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+            يعمل المنبه مباشرة ما دام التطبيق مفتوحاً، ويمكنك الضغط على <strong>«تجربة الرنين»</strong> على أي منبه لسماع النغمة ومعاينة شاشة التنبيه فوراً.
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN 4: LOG ==================== -->
+        <section id="screen-log" class="hidden space-y-4">
+          <div class="pt-1 flex items-center justify-between">
+            <div>
+              <h2 class="text-xl font-bold tracking-tight">السجل والتقدّم</h2>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">قراراتك وانتصاراتك الصغيرة هذا الأسبوع</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full tint-success text-[var(--success)] text-xs font-bold tabular-nums" id="log-streak-badge">4 أيام متتالية</span>
+          </div>
+
+          <!-- Level & Badges Card -->
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">مستواك الحالي</div>
+                <div id="lv-name" class="text-base font-bold">مبتدئ</div>
+              </div>
+              <span id="lv-pts" class="px-2.5 py-1 rounded-full tint-primary text-[var(--primary)] text-xs font-bold tabular-nums">60 نقطة</span>
+            </div>
+            <div class="space-y-1">
+              <div class="h-2 w-full rounded-full bg-[var(--secondary)] overflow-hidden">
+                <div id="lv-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 60%"></div>
+              </div>
+              <div id="lv-next-label" class="text-xs text-[var(--muted-foreground)]">باقي 40 نقطة للمستوى القادم</div>
+            </div>
+            <div id="badges-grid" class="grid grid-cols-3 gap-1.5 pt-1"></div>
+          </div>
+
+          <!-- Smart Insights Banner -->
+          <div class="rounded-2xl tint-primary border border-[var(--border)] p-3.5 space-y-1">
+            <div class="text-xs font-bold text-[var(--primary)]">رؤى ذكية عن عاداتك</div>
+            <p id="smart-insights-text" class="text-xs text-[var(--foreground)] leading-relaxed">جاري تحليل نشاطك...</p>
+          </div>
+
+          <!-- Weekly Mini Chart Card -->
+          <div class="rounded-2xl bg-[var(--background)] border border-[var(--border)] p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">النشاط الأسبوعي</span>
+              <span class="text-xs text-[var(--muted-foreground)] tabular-nums" id="log-week-total">12 خطوة</span>
+            </div>
+            <div id="weekly-chart" class="grid grid-cols-7 gap-2 items-end h-20 pt-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Filter Chips -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <button data-filter="all" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">الكل</button>
+            <button data-filter="challenge" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">تحديات</button>
+            <button data-filter="alarm" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">منبه</button>
+            <button data-filter="compare" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">مقارنات</button>
+            <button data-filter="spark" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">كسر خمول</button>
+            <button data-filter="wheel" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">قرعة</button>
+            <button data-filter="coin" class="log-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold shrink-0 cursor-pointer transition">حدس</button>
+          </div>
+
+          <!-- Entries List -->
+          <div id="log-list" class="space-y-2.5 pb-2">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Mobile Navigation Bar -->
+      <nav class="bottom-nav-safe shrink-0 bg-[var(--card)] border-t border-[var(--border)] px-2 pt-2 pb-2 sm:pb-3">
+        <div class="grid grid-cols-5 gap-0.5">
+          <button data-nav="home" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl cursor-pointer transition active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+            <span class="text-xs font-semibold">الرئيسية</span>
+          </button>
+
+          <button data-nav="decide" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl cursor-pointer transition active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 3H3v5"/><path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/><path d="m15 9 6-6"/></svg>
+            <span class="text-xs font-semibold">القرار</span>
+          </button>
+
+          <button data-nav="alarm" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl cursor-pointer transition active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+            <span class="text-xs font-semibold">المنبه</span>
+          </button>
+
+          <button data-nav="spark" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl cursor-pointer transition active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span class="text-xs font-semibold">النشاط</span>
+          </button>
+
+          <button data-nav="log" class="bottom-nav-btn flex flex-col items-center justify-center gap-1 py-1.5 rounded-xl cursor-pointer transition active:scale-95">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+            <span class="text-xs font-semibold">السجل</span>
+          </button>
+        </div>
+        <!-- Home Indicator -->
+        <div class="hidden sm:flex justify-center mt-2">
+          <div class="w-28 h-1 rounded-full bg-[var(--foreground)] opacity-25"></div>
+        </div>
+      </nav>
+
+      <!-- Breathing Reset Overlay -->
+      <div id="breath-modal" class="hidden absolute inset-0 z-40 flex flex-col items-center justify-center p-6 text-center space-y-6" style="background: color-mix(in srgb, var(--background) 96%, transparent); backdrop-filter: blur(8px);">
+        <div class="space-y-1">
+          <h3 class="text-lg font-bold">إعادة ضبط هادئة</h3>
+          <p class="text-xs text-[var(--muted-foreground)]">أحياناً الخمول هو إرهاق ذهني.. تنفّس لدقيقة</p>
+        </div>
+        <div class="relative w-44 h-44 flex items-center justify-center">
+          <div id="breath-ring" class="breath-circle w-28 h-28 rounded-full tint-primary border-2 border-[var(--primary)] flex items-center justify-center">
+            <span id="breath-label" class="text-sm font-bold text-[var(--primary)]">اضغط للبدء</span>
+          </div>
+        </div>
+        <p id="breath-sub" class="text-xs text-[var(--muted-foreground)]">شهيق 4 ثوانٍ • ثبات 2 • زفير 4 ثوانٍ</p>
+        <div class="flex gap-2.5 w-full max-w-[260px]">
+          <button id="breath-start-btn" class="flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">ابدأ التنفس</button>
+          <button id="breath-close-btn" class="px-4 py-2.5 rounded-xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">إغلاق</button>
+        </div>
+      </div>
+
+      <!-- Alarm Editor Modal -->
+      <div id="alarm-modal" class="hidden absolute inset-0 z-40 flex flex-col" style="background: color-mix(in srgb, var(--background) 98%, transparent); backdrop-filter: blur(6px);">
+        <div class="shrink-0 flex items-center justify-between px-5 pt-4 pb-3 border-b border-[var(--border)]">
+          <h3 id="alarm-modal-heading" class="text-base font-bold">منبه جديد مخصّص</h3>
+          <button id="alarm-modal-close" class="w-8 h-8 rounded-full bg-[var(--secondary)] text-sm font-bold flex items-center justify-center cursor-pointer" aria-label="إغلاق">×</button>
+        </div>
+        <div class="flex-1 overflow-y-auto phone-scroll p-5 space-y-4">
+          <!-- Time Picker -->
+          <div class="space-y-1.5">
+            <label for="alarm-time-input" class="text-xs font-bold block">وقت المنبه</label>
+            <input id="alarm-time-input" type="time" value="07:00"
+              class="w-full px-4 py-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-2xl font-bold tabular-nums text-center focus:outline-none focus:border-[var(--primary)]" />
+          </div>
+
+          <!-- Custom Editable Title -->
+          <div class="space-y-2">
+            <label for="alarm-title-input" class="text-xs font-bold block">العنوان المخصّص للمنبه</label>
+            <input id="alarm-title-input" type="text" placeholder="مثال: انهض واشرب كوب ماء" maxlength="48"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold focus:outline-none focus:border-[var(--primary)]" />
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+              <button type="button" data-atitle="انهض واشرب كوب ماء" class="alarm-title-chip px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">انهض واشرب ماء</button>
+              <button type="button" data-atitle="ابدأ أهم مهمة لـ 10 دقائق" class="alarm-title-chip px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">أهم مهمة 10د</button>
+              <button type="button" data-atitle="وقت التمرين الخفيف" class="alarm-title-chip px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">تمرين خفيف</button>
+              <button type="button" data-atitle="مراجعة قرار اليوم" class="alarm-title-chip px-2.5 py-1 rounded-full bg-[var(--secondary)] text-xs font-medium shrink-0 cursor-pointer">قرار اليوم</button>
+            </div>
+          </div>
+
+          <!-- Repeat Mode -->
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold">التكرار</div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button type="button" data-repeat="daily" class="alarm-repeat-btn py-2 rounded-xl text-xs font-bold cursor-pointer transition">كل يوم</button>
+              <button type="button" data-repeat="weekdays" class="alarm-repeat-btn py-2 rounded-xl text-xs font-bold cursor-pointer transition">أيام العمل</button>
+              <button type="button" data-repeat="once" class="alarm-repeat-btn py-2 rounded-xl text-xs font-bold cursor-pointer transition">مرة واحدة</button>
+            </div>
+          </div>
+
+          <!-- Ringtone Selector -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">اختيار النغمة</span>
+              <span class="text-xs text-[var(--muted-foreground)]">اضغط «تشغيل» لسماعها</span>
+            </div>
+            <div id="alarm-tone-list" class="space-y-1.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Post-alarm action -->
+          <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] cursor-pointer">
+            <span class="min-w-0">
+              <span class="block text-xs font-bold">قفل حسابي قبل إيقاف المنبه</span>
+              <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">حل مسألة جمع بسيطة يمنع الرجوع للنوم</span>
+            </span>
+            <input id="alarm-math-check" type="checkbox" class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+          </label>
+
+          <label class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[var(--card)] border border-[var(--border)] cursor-pointer">
+            <span class="min-w-0">
+              <span class="block text-xs font-bold">افتح مؤقت كسر الخمول بعد الإيقاف</span>
+              <span class="block text-xs text-[var(--muted-foreground)] mt-0.5">يبدأ دقيقتين تلقائياً بعنوان المنبه</span>
+            </span>
+            <input id="alarm-spark-check" type="checkbox" class="w-4 h-4 accent-[var(--primary)] shrink-0" />
+          </label>
+        </div>
+        <div class="shrink-0 p-4 border-t border-[var(--border)] flex items-center gap-2">
+          <button id="alarm-delete-btn" type="button" class="hidden py-2.5 px-3.5 rounded-xl bg-[var(--secondary)] text-[var(--error)] text-xs font-bold cursor-pointer">حذف</button>
+          <button id="alarm-save-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer active:scale-[0.98] transition">حفظ المنبه</button>
+        </div>
+      </div>
+
+      <!-- Live Alarm Ringing Overlay -->
+      <div id="alarm-ring-overlay" class="hidden absolute inset-0 z-50 flex flex-col items-center justify-between p-6 text-center bg-[var(--card)] overflow-y-auto phone-scroll">
+        <div class="pt-4 space-y-1">
+          <span id="ring-badge" class="inline-block px-3 py-1 rounded-full tint-primary text-[var(--primary)] text-xs font-bold">حان الوقت الآن</span>
+          <div id="ring-time" class="text-4xl font-bold tabular-nums tracking-tight pt-1.5">07:00 ص</div>
+        </div>
+
+        <div class="flex flex-col items-center space-y-4 my-4 w-full">
+          <div class="relative w-24 h-24 flex items-center justify-center">
+            <span class="alarm-wave absolute inset-0 rounded-full tint-primary"></span>
+            <span class="w-16 h-16 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center shadow-md alarm-shake">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/></svg>
+            </span>
+          </div>
+          <div class="space-y-1 max-w-[280px]">
+            <h3 id="ring-title" class="text-lg font-bold leading-snug">انهض وابدأ بأول خطوة صغيرة</h3>
+            <p id="ring-tone-name" class="text-xs text-[var(--muted-foreground)] font-medium">النغمة: نسيم الصباح</p>
+          </div>
+
+          <!-- Optional Math Unlock Challenge -->
+          <div id="ring-math-box" class="hidden w-full rounded-2xl bg-[var(--background)] border border-[var(--border)] p-3.5 space-y-2.5">
+            <div class="text-xs font-semibold text-[var(--muted-foreground)]">حل المسألة لإيقاف المنبه:</div>
+            <div id="ring-math-q" class="text-xl font-bold tabular-nums">12 + 7 = ؟</div>
+            <div id="ring-math-options" class="grid grid-cols-3 gap-2"></div>
+            <div id="ring-math-feedback" class="text-xs font-semibold min-h-[16px] text-[var(--muted-foreground)]"></div>
+          </div>
+        </div>
+
+        <div class="w-full space-y-2 pb-2">
+          <button id="ring-stop-btn" class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer active:scale-[0.98] transition">
+            أوقف المنبه وابدأ الآن
+          </button>
+          <button id="ring-snooze-btn" class="w-full py-2.5 rounded-2xl bg-[var(--secondary)] text-[var(--foreground)] text-xs font-bold cursor-pointer active:scale-[0.98] transition">
+            غفوة 5 دقائق
+          </button>
+        </div>
+      </div>
+
+      <!-- 5-Second Rule Overlay -->
+      <div id="five-sec-overlay" class="hidden absolute inset-0 z-50 flex flex-col items-center justify-between p-7 text-center" style="background: color-mix(in srgb, var(--background) 98%, transparent); backdrop-filter: blur(8px);">
+        <div class="pt-4 space-y-1">
+          <span class="inline-block px-3 py-1 rounded-full tint-warning text-[var(--warning)] text-xs font-bold">قاعدة 5 ثواني</span>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1">اكسر التردد قبل ما يرجع عقلك للتسويف</p>
+        </div>
+        <div class="flex flex-col items-center space-y-5 my-auto">
+          <div class="w-40 h-40 rounded-full tint-primary border-2 border-[var(--primary)] flex items-center justify-center">
+            <span id="five-sec-num" class="text-5xl font-bold tabular-nums text-[var(--primary)]">5</span>
+          </div>
+          <p id="five-sec-msg" class="text-sm font-bold max-w-[260px] leading-relaxed">توقّف عن التفكير.. استعد للانطلاق</p>
+        </div>
+        <div class="w-full space-y-2.5 pb-4">
+          <button id="five-sec-go-btn" class="hidden w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold cursor-pointer active:scale-[0.98] transition">
+            ابدأ الآن (+10 نقاط)
+          </button>
+          <button id="five-sec-close-btn" class="w-full py-2.5 rounded-2xl bg-[var(--secondary)] text-xs font-bold cursor-pointer">
+            إغلاق
+          </button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
